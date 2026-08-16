@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <title>StreamHub — Assinaturas Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="noise"></div>
+
+<header class="header">
+  <div class="container nav">
+    <a href="/" class="logo"><span class="logo-icon">S</span><span>Stream<span>Hub</span></span></a>
+    <nav class="desktop-nav">
+      <a href="#produtos">Catálogo</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <button class="cart-button" id="openCart">🛒 <span>Carrinho</span><b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="pill">⚡ ENTREGA DIGITAL</div>
+      <h1>Premium sem pagar <span>preço premium.</span></h1>
+      <p>Escolha seus serviços favoritos, adicione ao carrinho e finalize o pagamento com checkout seguro.</p>
+      <div class="hero-actions">
+        <a href="#produtos" class="primary">Ver ofertas <span>→</span></a>
+        <button class="ghost" id="heroCart">Abrir carrinho</button>
+      </div>
+      <div class="proof">
+        <div><strong>6+</strong><span>serviços</span></div>
+        <div><strong>24/7</strong><span>loja online</span></div>
+        <div><strong>🔒</strong><span>checkout seguro</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone">
+        <div class="phone-top"><span></span><b>StreamHub</b><span>•••</span></div>
+        <div class="phone-banner">
+          <small>OFERTA DA SEMANA</small>
+          <strong>Combo Premium</strong>
+          <span>Entretenimento completo</span>
+          <button onclick="document.querySelector('#produtos').scrollIntoView()">Ver agora</button>
+        </div>
+        <div class="phone-title">Mais vendidos</div>
+        <div class="phone-items">
+          <div><img src="/assets/spotify.svg"><span>Spotify<br><small>R$ 12,90</small></span></div>
+          <div><img src="/assets/youtube.svg"><span>YouTube<br><small>R$ 9,90</small></span></div>
+          <div><img src="/assets/gamepass.svg"><span>Game Pass<br><small>R$ 14,90</small></span></div>
+        </div>
+      </div>
+      <div class="float-card fc1">✓ Pagamento protegido</div>
+      <div class="float-card fc2">⚡ Pedido confirmado</div>
+    </div>
+  </div>
+</section>
+
+<section class="brands">
+  <div class="container brand-row">
+    <span>SPOTIFY</span><span>YOUTUBE</span><span>NETFLIX</span><span>XBOX</span><span>PRIME VIDEO</span><span>CRUNCHYROLL</span>
+  </div>
+</section>
+
+<section class="catalog section" id="produtos">
+  <div class="container">
+    <div class="heading">
+      <div><span class="eyebrow">CATÁLOGO</span><h2>Escolha o seu premium</h2></div>
+      <div class="filters">
+        <button class="active" data-filter="all">Todos</button>
+        <button data-filter="stream">Streaming</button>
+        <button data-filter="music">Música</button>
+        <button data-filter="games">Games</button>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="benefits section" id="vantagens">
+  <div class="container">
+    <div class="center-heading"><span class="eyebrow">POR QUE COMPRAR AQUI?</span><h2>Simples do clique à confirmação.</h2></div>
+    <div class="benefit-grid">
+      <article><div>⚡</div><h3>Compra rápida</h3><p>Adicione ao carrinho e vá direto para o pagamento.</p></article>
+      <article><div>🔐</div><h3>Checkout seguro</h3><p>O pagamento é processado no ambiente do Mercado Pago.</p></article>
+      <article><div>💬</div><h3>Suporte</h3><p>Deixe um canal de atendimento claro para dúvidas e pós-venda.</p></article>
+      <article><div>📱</div><h3>100% responsivo</h3><p>Funciona bem no celular, tablet e computador.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta section">
+  <div class="container cta-box">
+    <div>
+      <span class="eyebrow">OFERTAS DIGITAIS</span>
+      <h2>Monte seu carrinho em segundos.</h2>
+      <p>Escolha os produtos e veja o resumo antes de pagar.</p>
+    </div>
+    <a class="primary" href="#produtos">Comprar agora →</a>
+  </div>
+</section>
+
+<section class="faq section" id="faq">
+  <div class="container narrow">
+    <div class="center-heading"><span class="eyebrow">DÚVIDAS</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Como recebo meu produto?</summary><p>Configure no site o seu processo de entrega real. Não prometa entrega automática se você ainda fará a ativação manual.</p></details>
+    <details><summary>O pagamento é feito no próprio site?</summary><p>O pedido é criado no site e o cliente é enviado ao ambiente seguro do Mercado Pago para concluir o pagamento.</p></details>
+    <details><summary>Posso comprar mais de um produto?</summary><p>Sim. O carrinho aceita vários produtos e envia todos no mesmo checkout.</p></details>
+    <details><summary>Há garantia?</summary><p>Defina sua política conforme o produto e seu fornecedor. Ela deve aparecer claramente antes da compra.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer">
+    <div><a href="/" class="logo"><span class="logo-icon">S</span><span>Stream<span>Hub</span></span></a><p>Loja digital de assinaturas e serviços.</p></div>
+    <div><b>Loja</b><a href="#produtos">Produtos</a><a href="#faq">FAQ</a></div>
+    <div><b>Legal</b><a href="#">Termos</a><a href="#">Privacidade</a></div>
+  </div>
+  <div class="container footer-bottom">© 2026 StreamHub • Venda somente acessos cuja comercialização seja permitida.</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart">
+  <div class="cart-head"><div><small>SEU CARRINHO</small><h3>Resumo do pedido</h3></div><button id="closeCart">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmpty"><div>🛒</div><b>Seu carrinho está vazio</b><span>Adicione um produto para continuar.</span></div>
+  <div class="cart-footer">
+    <div class="total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <button class="checkout" id="checkoutBtn">Ir para pagamento →</button>
+    <small>🔒 Pagamento processado pelo Mercado Pago</small>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Adicionado ao carrinho ✓</div>
+<script src="/app.js"></script>
+</body>
+</html>
