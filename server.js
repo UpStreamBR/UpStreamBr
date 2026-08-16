@@ -220,107 +220,121 @@ app.post("/api/checkout", async (req, res) => {
 // =========================
 
 app.post("/api/webhook", async (req, res) => {
-
-  // Responde rapidamente ao Mercado Pago
-  res.sendStatus(200);
-
-
   try {
+    const xSignature = req.headers["x-signature"];
+    const xRequestId = req.headers["x-request-id"];
+    const dataId =
+      req.query?.["data.id"] ||
+      req.body?.data?.id;
+
+    const secret =
+      process.env.MERCADOPAGO_WEBHOOK_SECRET;
+
+    if (
+      !xSignature ||
+      !xRequestId ||
+      !dataId ||
+      !secret
+    ) {
+      console.log("Webhook sem dados de assinatura.");
+      return res.sendStatus(401);
+    }
+
+    const parts = {};
+
+    xSignature.split(",").forEach(part => {
+      const [key, value] = part.split("=");
+
+      if (key && value) {
+        parts[key.trim()] = value.trim();
+      }
+    });
+
+    const ts = parts.ts;
+    const receivedHash = parts.v1;
+
+    if (!ts || !receivedHash) {
+      console.log("x-signature inválido.");
+      return res.sendStatus(401);
+    }
+
+    const manifest =
+      `id:${dataId};` +
+      `request-id:${xRequestId};` +
+      `ts:${ts};`;
+
+    const expectedHash =
+      crypto
+        .createHmac("sha256", secret)
+        .update(manifest)
+        .digest("hex");
+
+    const receivedBuffer =
+      Buffer.from(receivedHash, "hex");
+
+    const expectedBuffer =
+      Buffer.from(expectedHash, "hex");
+
+    const validSignature =
+      receivedBuffer.length === expectedBuffer.length &&
+      crypto.timingSafeEqual(
+        receivedBuffer,
+        expectedBuffer
+      );
+
+    if (!validSignature) {
+      console.log("❌ ASSINATURA DO WEBHOOK INVÁLIDA");
+      return res.sendStatus(401);
+    }
+
+    console.log("✅ WEBHOOK AUTÊNTICO");
+
+    // Confirma recebimento
+    res.sendStatus(200);
 
     const eventType =
       req.body?.type ||
       req.query?.type;
 
-
-    const paymentId =
-      req.body?.data?.id ||
-      req.query?.["data.id"] ||
-      req.query?.data_id;
-
-
     console.log(
       "========== WEBHOOK MERCADO PAGO =========="
     );
 
-    console.log(
-      "Tipo:",
-      eventType || "não informado"
-    );
+    console.log("Tipo:", eventType);
+    console.log("Data ID:", dataId);
 
-    console.log(
-      "Data ID:",
-      paymentId || "não informado"
-    );
-
-
-    // Só queremos eventos de pagamento
     if (
       eventType &&
       eventType !== "payment"
     ) {
-
       console.log(
         "Evento ignorado: não é payment."
       );
-
       return;
-
     }
-
-
-    // Sem ID não existe pagamento para consultar
-    if (!paymentId) {
-
-      console.log(
-        "Webhook recebido sem ID de pagamento."
-      );
-
-      return;
-
-    }
-
 
     if (
       !process.env.MERCADOPAGO_ACCESS_TOKEN
     ) {
-
       console.error(
         "Access Token não configurado."
       );
-
       return;
-
     }
 
-
-    // Consulta o pagamento diretamente
-    // na API do Mercado Pago
-
     const response = await fetch(
-
-      `https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentId)}`,
-
+      `https://api.mercadopago.com/v1/payments/${encodeURIComponent(dataId)}`,
       {
-
         headers: {
-
           Authorization:
             `Bearer ${process.env.MERCADOPAGO_ACCESS_TOKEN}`
-
         }
-
       }
-
     );
 
-
-    // Pode acontecer no simulador
-    // quando o Data ID é fictício
-
     if (response.status === 404) {
-
       console.log(
-        `Pagamento ${paymentId} não encontrado.`
+        `Pagamento ${dataId} não encontrado.`
       );
 
       console.log(
@@ -328,15 +342,11 @@ app.post("/api/webhook", async (req, res) => {
       );
 
       return;
-
     }
 
-
     if (!response.ok) {
-
       const errorText =
         await response.text();
-
 
       console.error(
         "Erro ao consultar pagamento:",
@@ -344,15 +354,11 @@ app.post("/api/webhook", async (req, res) => {
         errorText
       );
 
-
       return;
-
     }
-
 
     const payment =
       await response.json();
-
 
     console.log(
       "Pagamento:",
@@ -374,15 +380,7 @@ app.post("/api/webhook", async (req, res) => {
       payment.external_reference
     );
 
-
-    // =========================
-    // PAGAMENTO APROVADO
-    // =========================
-
-    if (
-      payment.status === "approved"
-    ) {
-
+    if (payment.status === "approved") {
       console.log(
         "✅ PAGAMENTO APROVADO"
       );
@@ -391,22 +389,18 @@ app.post("/api/webhook", async (req, res) => {
         "Pedido:",
         payment.external_reference
       );
-
-      // Depois colocaremos aqui
-      // o sistema de pedidos/entrega.
-
     }
 
-
   } catch (error) {
-
     console.error(
       "Erro no webhook:",
       error
     );
 
+    if (!res.headersSent) {
+      res.sendStatus(500);
+    }
   }
-
 });
 
 
