@@ -75,5 +75,46 @@ app.post("/api/checkout", async (req,res)=>{
   }
 });
 
+app.post("/api/webhook", async (req, res) => {
+  try {
+    // Responde rápido ao Mercado Pago
+    res.sendStatus(200);
+
+    const paymentId =
+      req.body?.data?.id ||
+      req.query?.["data.id"] ||
+      req.query?.id;
+
+    if (!paymentId) {
+      console.log("Webhook recebido sem paymentId:", req.body);
+      return;
+    }
+
+    const response = await fetch(
+      `https://api.mercadopago.com/v1/payments/${paymentId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.MERCADOPAGO_ACCESS_TOKEN}`
+        }
+      }
+    );
+
+    const payment = await response.json();
+
+    console.log("WEBHOOK MERCADO PAGO");
+    console.log("Pagamento:", payment.id);
+    console.log("Status:", payment.status);
+    console.log("Valor:", payment.transaction_amount);
+    console.log("Referência:", payment.external_reference);
+
+    if (payment.status === "approved") {
+      console.log("✅ PAGAMENTO APROVADO");
+      // Depois vamos colocar aqui a criação do pedido/entrega
+    }
+  } catch (error) {
+    console.error("Erro no webhook:", error);
+  }
+}); 
+
 const PORT=process.env.PORT || 3000;
 app.listen(PORT,()=>console.log(`StreamHub em http://localhost:${PORT}`));
